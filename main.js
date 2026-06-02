@@ -1,7 +1,7 @@
 const grid = document.querySelector("#grid");
-let width1 = 0;
+let width = 0;
 function createGrid(size) {
-    width1 = size;
+    width = size;
     const cellSize = 960 / size;
     for (let x = 0; x < size * size; x++) {
         let div = document.createElement("div");
@@ -21,8 +21,24 @@ function buttonOnClick(event) {
     if (text < 100 && text > 0) {
         input.value = "";
         grid.innerHTML = "";
+        width = text;
         createGrid(text);
     }
 }
+const clearButton = document.querySelector('#clear');
+clearButton.addEventListener("click", () => {
+    grid.innerHTML = "";
+    createGrid(width);
+})
 button.addEventListener("click", buttonOnClick);
 createGrid(16);
+const buttons = document.querySelectorAll("button");
+buttons.forEach(button1 => {
+    button1.addEventListener("mouseenter", () => {
+        button1.style.backgroundColor = "darkGrey";
+    })
+    button1.addEventListener("mouseleave", () => {
+        button1.style.backgroundColor = "lightGrey";
+    })
+    button1.style.cursor = "pointer";
+})
